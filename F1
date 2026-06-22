@@ -1,0 +1,122 @@
+Write a program which will read basic salary, HRA%, DA% , insurance premium amount and PF%. 
+Program should display on hand salary by adding HRA%, DA% to basic salary and deducting 
+insurance premium and PF%.
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        
+        System.out.println("Enter Basic salary:");
+        double basic=sc.nextDouble();
+         System.out.println("Enter HRA% :");
+        double hra=sc.nextDouble();
+         System.out.println("Enter DA%:");
+        double da=sc.nextDouble();
+         System.out.println("Enter premium:");
+        double premium=sc.nextDouble();
+         System.out.println("Enter PF%:");
+        double pf=sc.nextDouble();
+        
+        System.out.println(calculateGrossSalary(basic, hra, da, premium, pf));}
+    
+    public static double calculateGrossSalary(double basic, double hra, double da, double premium, double pf ){
+        double chra=percentage(hra,basic);
+        double cda=percentage(da, basic);
+        double cpf=percentage(pf, basic);
+        return basic+chra+cda-premium-cpf;
+      
+     
+    }
+    public static double percentage(double a, double basic){
+        double  c=(a*basic)/100;
+        return c;
+
+    }
+
+    
+}
+
+Write a program which will calculate hollow area inside a ball. Program will read outer radius 
+and inner radius
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        
+        System.out.println("outer radius: ");
+        double or=sc.nextDouble();
+         System.out.println("Inner radius: ");
+        double ir=sc.nextDouble();
+        if(or>ir)
+            System.out.println(calculateHollowArea(or,ir));
+}
+public static double calculateHollowArea(double or,double ir){
+    double v=(4/3)*Math.PI*(Math.pow(or,3)-Math.pow(ir,3));
+    return v;
+    
+}
+}
+
+
+
+A movie theatre runs daily show. There is fixed cost involved to host the show and variable cost 
+per attendee of the show. Write a program which will read the fixed cost, variable cost per 
+attendee and rate of ticket per attendee and no of attendees. Program should display profit out 
+of that show (can be negative). 
+
+import java.util.Scanner;
+
+public class MovieProfitCalculator {
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        try {
+            // Input values
+            System.out.print("Enter Fixed Cost: ");
+            double fixedCost = sc.nextDouble();
+
+            System.out.print("Enter Variable Cost per Attendee: ");
+            double variableCost = sc.nextDouble();
+
+            System.out.print("Enter Ticket Rate per Attendee: ");
+            double ticketRate = sc.nextDouble();
+
+            System.out.print("Enter Number of Attendees: ");
+            int attendees = sc.nextInt();
+
+            // Calculate profit
+            double profit = calculateProfit(fixedCost, variableCost, ticketRate, attendees);
+
+            // Display result
+            System.out.printf("Profit from the show: %.2f%n", profit);
+            if (profit < 0) {
+                System.out.println("This is a LOSS.");
+            } else if (profit == 0) {
+                System.out.println("No profit, no loss.");
+            } else {
+                System.out.println("This is a PROFIT.");
+            }
+
+        } catch (Exception e) {
+            System.out.println("Invalid input: " + e.getMessage());
+        } finally {
+            sc.close();
+        }
+    }
+
+    // Method to calculate profit
+    public static double calculateProfit(double fixedCost, double variableCost, double ticketRate, int attendees) {
+        if (fixedCost < 0 || variableCost < 0 || ticketRate < 0 || attendees < 0) {
+            throw new IllegalArgumentException("Values cannot be negative.");
+        }
+
+        double totalRevenue = ticketRate * attendees;
+        double totalVariableCost = variableCost * attendees;
+        double totalCost = fixedCost + totalVariableCost;
+
+        return totalRevenue - totalCost;
+    }
+}
